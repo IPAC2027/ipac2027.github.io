@@ -390,7 +390,7 @@ export const exhibitors: Exhibitor[] = [
     name: "Shanghai Kelin Technology Development Co., Ltd.",
     logo: "/images/logos/exhibitors/gold/kelin.jpg",
     website: "https://www.chnkelin.com/",
-    description: "",
+    description: "Conference Bag Sponsor",
     category: "Industry Partner",
     tier: "gold",
     booth: "C55",
