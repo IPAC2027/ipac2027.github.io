@@ -621,7 +621,7 @@ export const exhibitors: Exhibitor[] = [
     {
     id: "sponsor-02",
     name: "Xi‘an Superconducting Magnet Technologies Co., Ltd.",
-    logo: "/images/logos/exhibitors/sponsor/xsmt.png",
+    logo: "/images/logos/exhibitors/sponsor/xsmt.jpg",
     website: "https://en.c-xsmt.com/enct",
     description: "Conference Bag Sponsor",
     category: "Industry Partner",
