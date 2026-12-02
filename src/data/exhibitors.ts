@@ -618,6 +618,16 @@ export const exhibitors: Exhibitor[] = [
     tier: "sponsor",
     featured: true
   },
+    {
+    id: "sponsor-02",
+    name: "Xi‘an Superconducting Magnet Technologies Co., Ltd.",
+    logo: "/images/logos/exhibitors/sponsor/xsmt.png",
+    website: "https://en.c-xsmt.com/enct",
+    description: "Conference Bag Sponsor",
+    category: "Industry Partner",
+    tier: "sponsor",
+    featured: true
+  },
 ];
 
 // Helper functions
