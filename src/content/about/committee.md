@@ -180,6 +180,7 @@ The success of IPAC'27 depends on the dedicated work of our organizing committee
 :::collapsible{title="Local Organizing Committee Members", open="true"}
 * **Hao, Yue (MSU), LOC Chair**
 * Anisimov, Petr (LANL), Scientific Secretariat
+* Deliyski, Elizabeth (MSU)
 * Geiger, Kristy (Eventive Thinking), Professional Conference Organizer
 * Hulbert, Casey (MSU)
 * Kanemura, Takuji (MSU)
@@ -188,10 +189,12 @@ The success of IPAC'27 depends on the dedicated work of our organizing committee
 * Miller, Samuel (MSU)
 * Pease, Katie (MSU), Conference Secretary
 * Parsons, Alex (MSU)
+* Parsons, Joshua (MSU)
 * Patterer, Robert (MSU), Treasurer
 * Plastun, Alexander (MSU)
 * Popielarski, Laura (MSU)
 * Rao, Xing (MSU)
+* Riggs, Richmond (MSU)
 * Swartz, Anna (MSU)
 * Wang, Ling (MSU), Editor in Chief
 * Wier, Michelle (MSU)
