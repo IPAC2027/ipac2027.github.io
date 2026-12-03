@@ -144,7 +144,7 @@ export const exhibitors: Exhibitor[] = [
    {
     id: "platinum-09",
     name: "Brookhaven National Laboratory",
-    logo: "/images/logos/exhibitors/platinum/bnl.jpg",
+    logo: "/images/logos/exhibitors/platinum/eic.png",
     website: "https://www.bnl.gov/",
     description: "",
     category: "Industry Partner",
@@ -603,6 +603,28 @@ export const exhibitors: Exhibitor[] = [
     category: "Industry Partner",
     tier: "gold",
     booth: "C62",
+    featured: true
+  },
+   {  
+    id: "gold-042",
+    name: "Physics World",
+    logo: "/images/logos/exhibitors/gold/physicsworld.png",
+    website: "https://physicsworld.com",
+    description: "",
+    category: "Industry Partner",
+    tier: "gold",
+    booth: "C32",
+    featured: true
+  },
+   {  
+    id: "gold-043",
+    name: "SPINNER GmbH",
+    logo: "/images/logos/exhibitors/gold/spinner.png",
+    website: "https://www.spinner-group.com/en/home/",
+    description: "",
+    category: "Industry Partner",
+    tier: "gold",
+    booth: "C13",
     featured: true
   },
 
