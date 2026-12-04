@@ -627,6 +627,17 @@ export const exhibitors: Exhibitor[] = [
     booth: "C13",
     featured: true
   },
+     {  
+    id: "gold-044",
+    name: "NTG - Neue Technologien GmbH & Co. KG",
+    logo: "/images/logos/exhibitors/gold/NTG.png",
+    website: "https://www.ntg.de/en/",
+    description: "",
+    category: "Industry Partner",
+    tier: "gold",
+    booth: "C21",
+    featured: true
+  },
 
   // Sponsorship without Booth: sponsors who don't exhibit. Put the sponsored
   // item in `description` and leave out `booth`. Template:
