@@ -638,6 +638,17 @@ export const exhibitors: Exhibitor[] = [
     booth: "C21",
     featured: true
   },
+       {  
+    id: "gold-045",
+    name: "Pantechnik",
+    logo: "/images/logos/exhibitors/gold/pantechnik.jpg",
+    website: "https://www.pantechnik.com/",
+    description: "",
+    category: "Industry Partner",
+    tier: "gold",
+    booth: "C87",
+    featured: true
+  },
 
   // Sponsorship without Booth: sponsors who don't exhibit. Put the sponsored
   // item in `description` and leave out `booth`. Template:
