@@ -638,7 +638,7 @@ export const exhibitors: Exhibitor[] = [
     booth: "C21",
     featured: true
   },
-       {  
+  {  
     id: "gold-045",
     name: "Pantechnik",
     logo: "/images/logos/exhibitors/gold/pantechnik.jpg",
@@ -647,6 +647,17 @@ export const exhibitors: Exhibitor[] = [
     category: "Industry Partner",
     tier: "gold",
     booth: "C87",
+    featured: true
+  },
+  {  
+    id: "gold-046",
+    name: "Continental Electronics",
+    logo: "/images/logos/exhibitors/gold/contelec.png",
+    website: "https://www.contelec.com",
+    description: "",
+    category: "Industry Partner",
+    tier: "gold",
+    booth: "C7",
     featured: true
   },
 
