@@ -67,6 +67,7 @@ Footnotes may not exceed 200 characters, so be judicious and concise in your use
 :::card{icon="🎯" title="Presenter/Speaker Identification"}
 * It is assumed that the (main/first) author or the one marked as “speaker” (presenter) in Indico would be willing to submit a paper for the conference proceedings. 
 * If a person other than the submitting author would present the paper, this should be indicated on this page. Only one person should be marked as "speaker" for a contribution.
+* Each registered participant may be the presenting author on up to **4** accepted contributions (oral and/or poster combined). Each accepted contribution beyond this limit is subject to an extra handling fee of **$250**. Co-authorship is unrestricted.
 :::
 :::
 

@@ -41,6 +41,8 @@ All participants should have a **JACoW account** before registering. The JACoW a
 
 The registration fee for conference attendee includes access to the scientific program, exhibibtion program, conference materials, snack/coffee break, welcome reception and conference banquet.  The companion/guest fee includes all social events including the welcome reception and conference banquet.  Single day registration will be only available for on-site registration.
 
+**Presenting more than 4 contributions:** each registered participant may be the presenting author on up to 4 accepted contributions (oral and/or poster combined). Each accepted contribution beyond this limit is subject to an extra handling fee of $250. Co-authorship is unrestricted. 
+
 
 
 ## Registration Procedure
