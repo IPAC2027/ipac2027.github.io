@@ -33,6 +33,16 @@ const TIER_LABELS: Record<Tier, string> = {
   gold: 'Gold',
   hall: 'Hall E3',
 };
+
+// Exhibitors with a booth on the map, A–Z (names trimmed, as some have stray spaces)
+const listed = Object.entries(boothMap)
+  .map(([boothId, exhibitor]) => ({ boothId, name: exhibitor.name.trim(), colors: COLORS[getTier(boothId)] }))
+  .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+
+// On wider screens the list covers Hall E3, the part of the floor plan image
+// left of the red line (x = 878 px). It has no booths, only the image's
+// booth-size legend, whose sizes are repeated in the legend above the map.
+const LIST_WIDTH = `${((878 / IMG_W) * 100).toFixed(2)}%`;
 ---
 
 <div class="space-y-6">
@@ -40,7 +50,7 @@ const TIER_LABELS: Record<Tier, string> = {
   <div class="text-center">
     <h2 class="text-3xl font-bold text-primary-900 dark:text-primary-100 mb-2">Interactive Floor Plan of Exhibition Hall</h2>
     <p class="text-primary-600 dark:text-primary-300">
-      Hover over booths to view exhibitor details. Click an occupied booth to visit their website.
+      Hover over a booth to see its exhibitor, or over a name in the exhibitor list to find its booth. Click an occupied booth to visit the exhibitor's website.
     </p>
   </div>
 
@@ -48,15 +58,15 @@ const TIER_LABELS: Record<Tier, string> = {
   <div class="flex flex-wrap gap-x-6 gap-y-2 justify-center text-sm">
     <div class="flex items-center gap-2">
       <div class="w-5 h-4 rounded" style="background:#92D050; border: 2px solid #70AD47;"></div>
-      <span class="text-primary-700 dark:text-primary-300">Diamond (A) — occupied</span>
+      <span class="text-primary-700 dark:text-primary-300">Diamond (A) · 20×20 booth</span>
     </div>
     <div class="flex items-center gap-2">
       <div class="w-5 h-4 rounded" style="background:#FFB547; border: 2px solid #C76800;"></div>
-      <span class="text-primary-700 dark:text-primary-300">Platinum (B) — occupied</span>
+      <span class="text-primary-700 dark:text-primary-300">Platinum (B) · 10×20 booth</span>
     </div>
     <div class="flex items-center gap-2">
       <div class="w-5 h-4 rounded" style="background:#5B8EDE; border: 2px solid #2F5496;"></div>
-      <span class="text-primary-700 dark:text-primary-300">Gold (C) — occupied</span>
+      <span class="text-primary-700 dark:text-primary-300">Gold (C) · 10×10 booth</span>
     </div>
     <div class="flex items-center gap-2">
       <div class="w-5 h-4 rounded" style="background:rgba(200,220,255,0.3); border: 2px dashed #888;"></div>
@@ -64,133 +74,288 @@ const TIER_LABELS: Record<Tier, string> = {
     </div>
   </div>
 
-  <!-- Floor Plan -->
+  <!-- Floor Plan, with the exhibitor list over its left part (below it on small screens) -->
   <div
     class="relative w-full overflow-hidden rounded-xl shadow-lg border border-gray-200 dark:border-primary-700"
     id="fp-container"
   >
-    <img
-      src="/images/exhibitor/EmptyLayout.png"
-      alt="IPAC27 Exhibition Hall Floor Plan"
-      class="w-full h-auto block select-none"
-      draggable="false"
-    />
-    <svg
-      viewBox={`0 0 ${IMG_W} ${IMG_H}`}
-      class="absolute inset-0 w-full h-full"
-      preserveAspectRatio="none"
-      id="floorplan-svg"
-      aria-label="Exhibition floor plan with interactive booths"
-    >
-      {Object.entries(boothCoordinates).map(([boothId, bounds]) => {
-        const tier = getTier(boothId);
-        const colors = COLORS[tier];
-        const exhibitor = boothMap[boothId];
-        const occupied = !!exhibitor;
-        return (
-          <g
-            class="booth-group"
-            style="cursor: pointer;"
-            data-booth={boothId}
-            data-occupied={occupied ? 'true' : 'false'}
-            data-name={exhibitor?.name ?? ''}
-            data-website={exhibitor?.website ?? ''}
-            data-tier={tier}
-          >
-            <rect
-              x={bounds.x}
-              y={bounds.y}
-              width={bounds.w}
-              height={bounds.h}
-              fill={occupied ? colors.occupiedFill : colors.emptyFill}
-              fill-opacity={1}
-              stroke={colors.stroke}
-              stroke-width={occupied ? 2 : 1.5}
-              stroke-dasharray={occupied ? undefined : '6 4'}
-            />
-            <title>{occupied ? `${boothId}: ${exhibitor.name}` : `${boothId} (available)`}</title>
-          </g>
-        );
-      })}
-    </svg>
+    <div class="relative" id="fp-map">
+      <img
+        src="/images/exhibitor/EmptyLayout.png"
+        alt="IPAC27 Exhibition Hall Floor Plan"
+        class="w-full h-auto block select-none"
+        draggable="false"
+      />
+      <svg
+        viewBox={`0 0 ${IMG_W} ${IMG_H}`}
+        class="absolute inset-0 w-full h-full"
+        preserveAspectRatio="none"
+        id="floorplan-svg"
+        aria-label="Exhibition floor plan with interactive booths"
+      >
+        {Object.entries(boothCoordinates).map(([boothId, bounds]) => {
+          const tier = getTier(boothId);
+          const colors = COLORS[tier];
+          const exhibitor = boothMap[boothId];
+          const occupied = !!exhibitor;
+          return (
+            <g
+              class="booth-group"
+              style="cursor: pointer;"
+              data-booth={boothId}
+              data-occupied={occupied ? 'true' : 'false'}
+              data-name={exhibitor?.name.trim() ?? ''}
+              data-website={exhibitor?.website ?? ''}
+              data-logo={exhibitor?.logo ?? ''}
+              data-tier={tier}
+            >
+              <rect
+                x={bounds.x}
+                y={bounds.y}
+                width={bounds.w}
+                height={bounds.h}
+                fill={occupied ? colors.occupiedFill : colors.emptyFill}
+                fill-opacity={1}
+                stroke={colors.stroke}
+                stroke-width={occupied ? 2 : 1.5}
+                stroke-dasharray={occupied ? undefined : '6 4'}
+              />
+              <title>{occupied ? `${boothId}: ${exhibitor.name}` : `${boothId} (available)`}</title>
+            </g>
+          );
+        })}
 
-    <!-- Tooltip -->
+        <!-- Marks the booth of the exhibitor picked in the list -->
+        <g id="fp-highlight" visibility="hidden" pointer-events="none">
+          <rect id="fp-ping" class="fp-ping" rx="10" />
+          <rect id="fp-ring" class="fp-ring" rx="10" />
+        </g>
+      </svg>
+
+      <!-- Tooltip -->
+      <div
+        id="fp-tooltip"
+        class="absolute z-20 hidden pointer-events-none bg-white dark:bg-primary-800 border border-gray-200 dark:border-primary-600 rounded-lg shadow-xl px-3 py-2 text-sm"
+        style="max-width: 220px; min-width: 120px;"
+      >
+        <div id="fp-tip-id" class="font-bold text-gray-900 dark:text-white"></div>
+        <div id="fp-tip-name" class="text-primary-700 dark:text-primary-200 mt-0.5 leading-tight"></div>
+        <div id="fp-tip-tier" class="text-gray-400 dark:text-gray-500 text-xs mt-1"></div>
+        <div id="fp-tip-logo-box" class="hidden mt-2">
+          <!-- Fixed height, so the tooltip's size is known before the logo loads -->
+          <div class="h-12 flex items-center justify-center rounded bg-white p-1">
+            <img id="fp-tip-logo" alt="" class="max-h-full max-w-full object-contain" />
+          </div>
+        </div>
+        <div id="fp-tip-hint" class="text-blue-500 text-xs mt-1 hidden">Click booth to visit website →</div>
+      </div>
+    </div>
+
     <div
-      id="fp-tooltip"
-      class="absolute z-20 hidden pointer-events-none bg-white dark:bg-primary-800 border border-gray-200 dark:border-primary-600 rounded-lg shadow-xl px-3 py-2 text-sm"
-      style="max-width: 220px; min-width: 120px;"
+      id="fp-list"
+      class="flex flex-col border-t border-gray-200 dark:border-primary-700 bg-white dark:bg-primary-900 md:absolute md:inset-y-0 md:left-0 md:w-[var(--list-w)] md:border-t-0 md:border-r"
+      style={`--list-w: ${LIST_WIDTH}`}
     >
-      <div id="fp-tip-id" class="font-bold text-gray-900 dark:text-white"></div>
-      <div id="fp-tip-name" class="text-primary-700 dark:text-primary-200 mt-0.5 leading-tight"></div>
-      <div id="fp-tip-tier" class="text-gray-400 dark:text-gray-500 text-xs mt-1"></div>
-      <div id="fp-tip-hint" class="text-blue-500 text-xs mt-1 hidden">Click to visit website →</div>
+      <div class="px-3 py-2 border-b border-gray-200 dark:border-primary-700 text-xs font-semibold uppercase tracking-wide text-primary-600 dark:text-primary-300">
+        Exhibitors ({listed.length}) · A–Z
+      </div>
+      <ul class="flex-1 min-h-0 max-h-72 md:max-h-none overflow-y-auto py-1">
+        {listed.map(({ boothId, name, colors }) => (
+          <li>
+            <button
+              type="button"
+              data-booth={boothId}
+              aria-pressed="false"
+              class="w-full flex items-center gap-2 px-3 py-1.5 text-left text-sm leading-tight text-primary-800 dark:text-primary-100 hover:bg-primary-50 dark:hover:bg-primary-800 focus:outline-none focus-visible:bg-primary-50 dark:focus-visible:bg-primary-800 aria-pressed:bg-primary-100 dark:aria-pressed:bg-primary-700"
+            >
+              <span class="flex-1 min-w-0 break-words">{name}</span>
+              <span
+                class="flex-none rounded px-1.5 py-0.5 text-[11px] font-semibold text-gray-900"
+                style={`background:${colors.occupiedFill}; border: 1px solid ${colors.stroke};`}
+              >
+                {boothId}
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </div>
 
+<style>
+  /* Stroke widths in screen pixels, whatever the map's size */
+  .fp-ring {
+    fill: none;
+    stroke: #e11d48;
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .fp-ping {
+    fill: none;
+    stroke: #e11d48;
+    stroke-width: 2.5;
+    vector-effect: non-scaling-stroke;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: fp-ping 1.2s ease-out infinite;
+  }
+
+  @keyframes fp-ping {
+    from {
+      transform: scale(1);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(2.2);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fp-ping {
+      animation: none;
+      opacity: 0;
+    }
+  }
+</style>
+
 <script>
-  const svg = document.getElementById('floorplan-svg') as SVGElement | null;
-  const container = document.getElementById('fp-container') as HTMLElement | null;
-  const tooltip = document.getElementById('fp-tooltip') as HTMLElement | null;
-  const tipId = document.getElementById('fp-tip-id') as HTMLElement | null;
-  const tipName = document.getElementById('fp-tip-name') as HTMLElement | null;
-  const tipTier = document.getElementById('fp-tip-tier') as HTMLElement | null;
-  const tipHint = document.getElementById('fp-tip-hint') as HTMLElement | null;
+  const container = document.getElementById('fp-container');
+  const map = document.getElementById('fp-map');
+  const svg = document.getElementById('floorplan-svg') as SVGSVGElement | null;
+  const tooltip = document.getElementById('fp-tooltip');
+  const tipId = document.getElementById('fp-tip-id');
+  const tipName = document.getElementById('fp-tip-name');
+  const tipTier = document.getElementById('fp-tip-tier');
+  const tipLogoBox = document.getElementById('fp-tip-logo-box');
+  const tipLogo = document.getElementById('fp-tip-logo') as HTMLImageElement | null;
+  const tipHint = document.getElementById('fp-tip-hint');
+  const highlight = document.getElementById('fp-highlight');
+  const ring = document.getElementById('fp-ring');
+  const ping = document.getElementById('fp-ping');
+  const list = document.getElementById('fp-list');
 
-  if (svg && container && tooltip && tipId && tipName && tipTier && tipHint) {
-    svg.addEventListener('mousemove', (e: Event) => {
-      const me = e as MouseEvent;
-      const group = (me.target as Element).closest('.booth-group');
-      if (!group) {
-        tooltip.classList.add('hidden');
-        return;
-      }
+  if (container && map && svg && tooltip && tipId && tipName && tipTier && tipLogoBox && tipLogo && tipHint && highlight && ring && ping && list) {
+    const groups = new Map<string, SVGGElement>();
+    svg.querySelectorAll<SVGGElement>('.booth-group').forEach((g) => groups.set(g.dataset.booth ?? '', g));
+    const items = [...list.querySelectorAll<HTMLButtonElement>('button[data-booth]')];
 
-      const boothId = group.getAttribute('data-booth') ?? '';
-      const occupied = group.getAttribute('data-occupied') === 'true';
-      const name = group.getAttribute('data-name') ?? '';
-      const tier = group.getAttribute('data-tier') ?? '';
-      const website = group.getAttribute('data-website') ?? '';
-
-      tipId.textContent = boothId;
-      tipName.textContent = occupied ? name : 'Available';
-      tipTier.textContent =
-        tier.charAt(0).toUpperCase() + tier.slice(1) + ' tier';
-      if (occupied && website) {
-        tipHint.classList.remove('hidden');
+    const fillTooltip = (group: SVGGElement) => {
+      const { booth = '', occupied, name = '', tier = '', website, logo } = group.dataset;
+      tipId.textContent = booth;
+      tipName.textContent = occupied === 'true' ? name : 'Available';
+      tipTier.textContent = tier.charAt(0).toUpperCase() + tier.slice(1) + ' tier';
+      if (occupied === 'true' && logo) {
+        tipLogo.src = logo;
+        tipLogo.alt = `${name} logo`;
+        tipLogoBox.classList.remove('hidden');
       } else {
-        tipHint.classList.add('hidden');
+        tipLogoBox.classList.add('hidden');
       }
+      tipHint.classList.toggle('hidden', !(occupied === 'true' && website));
+    };
 
-      const rect = container.getBoundingClientRect();
-      let x = me.clientX - rect.left + 14;
-      let y = me.clientY - rect.top - 10;
-
-      // Keep tooltip inside container bounds
+    // Puts the tooltip at (x, y) in map pixels, or ends it at `flipX` when it would overflow on the right
+    const placeTooltip = (x: number, y: number, flipX: number) => {
       tooltip.classList.remove('hidden');
       const tw = tooltip.offsetWidth;
       const th = tooltip.offsetHeight;
-      if (x + tw > rect.width - 4) x = me.clientX - rect.left - tw - 14;
-      if (y + th > rect.height - 4) y = rect.height - th - 4;
-      if (y < 4) y = 4;
-
-      tooltip.style.left = `${x}px`;
+      const mw = map.clientWidth;
+      const mh = map.clientHeight;
+      if (x + tw > mw - 4) x = flipX - tw;
+      y = Math.min(Math.max(y, 4), mh - th - 4);
+      tooltip.style.left = `${Math.max(4, x)}px`;
       tooltip.style.top = `${y}px`;
-    });
+    };
 
-    svg.addEventListener('mouseleave', () => {
+    const hide = () => {
+      highlight.setAttribute('visibility', 'hidden');
       tooltip.classList.add('hidden');
+    };
+
+    // Marks a booth on the map and shows its tooltip beside it
+    const locate = (boothId: string) => {
+      const group = groups.get(boothId);
+      const rect = group?.querySelector('rect');
+      if (!group || !rect) return;
+      const x = Number(rect.getAttribute('x'));
+      const y = Number(rect.getAttribute('y'));
+      const w = Number(rect.getAttribute('width'));
+      const h = Number(rect.getAttribute('height'));
+      const scale = map.clientWidth / svg.viewBox.baseVal.width;
+      // Gap around the booth: at least 6 screen pixels, so the ring shows on small maps too
+      const pad = Math.max(14, 6 / scale);
+      for (const el of [ring, ping]) {
+        el.setAttribute('x', String(x - pad));
+        el.setAttribute('y', String(y - pad));
+        el.setAttribute('width', String(w + 2 * pad));
+        el.setAttribute('height', String(h + 2 * pad));
+      }
+      highlight.setAttribute('visibility', 'visible');
+
+      // On a small map the tooltip would cover the booth; the list already names it
+      if (map.clientWidth < 500) {
+        tooltip.classList.add('hidden');
+        return;
+      }
+      fillTooltip(group);
+      placeTooltip((x + w + pad) * scale + 8, (y - pad) * scale, (x - pad) * scale - 8);
+    };
+
+    // A booth picked by clicking its name stays marked until another is picked,
+    // Escape is pressed or the page is clicked elsewhere
+    let pinned: string | null = null;
+    const restore = () => (pinned ? locate(pinned) : hide());
+    const pin = (boothId: string | null) => {
+      pinned = boothId;
+      items.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.booth === boothId)));
+      restore();
+    };
+
+    svg.addEventListener('mousemove', (me: MouseEvent) => {
+      const group = (me.target as Element).closest<SVGGElement>('.booth-group');
+      if (!group) {
+        restore();
+        return;
+      }
+      fillTooltip(group);
+      const rect = map.getBoundingClientRect();
+      placeTooltip(me.clientX - rect.left + 14, me.clientY - rect.top - 10, me.clientX - rect.left - 14);
     });
 
-    svg.addEventListener('click', (e: Event) => {
-      const me = e as MouseEvent;
-      const group = (me.target as Element).closest('.booth-group');
+    svg.addEventListener('mouseleave', restore);
+
+    svg.addEventListener('click', (me: MouseEvent) => {
+      const group = (me.target as Element).closest<SVGGElement>('.booth-group');
       if (!group) return;
-      const occupied = group.getAttribute('data-occupied') === 'true';
-      const website = group.getAttribute('data-website') ?? '';
-      if (occupied && website) {
+      const { occupied, website } = group.dataset;
+      if (occupied === 'true' && website) {
         window.open(website, '_blank', 'noopener,noreferrer');
       }
+    });
+
+    for (const item of items) {
+      const boothId = item.dataset.booth ?? '';
+      item.addEventListener('mouseenter', () => locate(boothId));
+      item.addEventListener('mouseleave', restore);
+      item.addEventListener('focus', () => locate(boothId));
+      item.addEventListener('blur', restore);
+      item.addEventListener('click', () => {
+        pin(boothId);
+        // Small screens show the list below the map: bring the map into view
+        if (!window.matchMedia('(min-width: 768px)').matches) {
+          map.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (pinned && !container.contains(e.target as Node)) pin(null);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && pinned) pin(null);
     });
   }
 </script>

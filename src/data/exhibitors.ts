@@ -143,9 +143,9 @@ export const exhibitors: Exhibitor[] = [
   },
    {
     id: "platinum-09",
-    name: "Brookhaven National Laboratory",
+    name: "Electron Ion Collider (EIC)",
     logo: "/images/logos/exhibitors/platinum/eic.png",
-    website: "https://www.bnl.gov/",
+    website: "https://www.bnl.gov/eic/",
     description: "",
     category: "Industry Partner",
     tier: "platinum",
@@ -332,7 +332,7 @@ export const exhibitors: Exhibitor[] = [
   },
   {  
     id: "gold-017",
-    name: " VadaTech Inc.",
+    name: "VadaTech Inc.",
     logo: "/images/logos/exhibitors/gold/vadatech.png",
     website: "https://www.vadatech.com/",
     description: "",
@@ -343,7 +343,7 @@ export const exhibitors: Exhibitor[] = [
   },
   {  
     id: "gold-018",
-    name: " TDK Lambda Americas",
+    name: "TDK Lambda Americas",
     logo: "/images/logos/exhibitors/gold/TDK_Lambda.png",
     website: "https://www.us.lambda.tdk.com/",
     description: "",
