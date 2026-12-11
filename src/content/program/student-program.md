@@ -27,7 +27,7 @@ IPAC27 will support selected student attendees and cover their:
 * Registration fee
 * travel and accommodation supports
 
-The grant application has opened. The application deadline is December 2nd, 2026. The students will be selected based on the quality, novelty, and impact of their work. The applicants can find instructions of application [here](/registration/student-grant). 
+Grant applications closed on December 2nd, 2026. The students will be selected based on the quality, novelty, and impact of their work. More details about the grant can be found [here](/registration/student-grant). 
 
 ## Support
 Please contact the [IPAC'27 Student Program Coordinator](/contact) if you have questions.

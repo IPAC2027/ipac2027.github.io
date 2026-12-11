@@ -4,18 +4,18 @@ description: ""
 ---
 
 :::highlight
-Abstract submission is now open! Submit your abstracts by December 2nd, 2026.
+Abstract submission closed on December 2nd, 2026. Late submissions will be considered on a case-by-case basis. To request one, please email the Scientific Secretariat at [scientific.secretariat@ipac27.org](mailto:scientific.secretariat@ipac27.org).
 :::
 
 ## Call for Papers
 
-We invite you to submit abstracts for contributed oral and/or poster presentations at IPAC'27. All scientific contributions to IPAC’27 will be managed using the [JACoW Indico system](https://indico.jacow.org/e/IPAC27).
+The call for abstracts for contributed oral and/or poster presentations at IPAC'27 is now closed. The submission deadline was **December 2nd, 2026**. Thank you to everyone who submitted. All scientific contributions to IPAC’27 are managed using the [JACoW Indico system](https://indico.jacow.org/e/IPAC27), where you can still view the abstracts you have submitted.
 
-Please carefully ***read through the instructions*** below before submitting your abstract.  The abstract submission deadline is **December 2nd, 2026**.  Abstracts submitted after this date will not be considered for presentation at the conference.
+## Late Submissions
 
+Abstracts received after the deadline will be considered on a case-by-case basis. If you would like to submit a late abstract, please email the IPAC'27 Scientific Secretariat at [scientific.secretariat@ipac27.org](mailto:scientific.secretariat@ipac27.org). The instructions below still apply to any abstract the Scientific Secretariat agrees to accept.
 
-
-:::button{url="https://indico.jacow.org/event/109/abstracts/" text="Submit Abstract"}
+:::button{url="https://indico.jacow.org/event/109/abstracts/" text="View Your Abstracts"}
 :::
 
 ## Submission Instructions

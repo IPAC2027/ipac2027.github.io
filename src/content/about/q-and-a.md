@@ -39,7 +39,7 @@ Full registration includes access to all scientific and industrial sessions, pos
 :::
 
 :::collapsible{title="Is financial assistance available?"}
-Yes. Limited financial support may be available for students. Application instructions (including eligibility criteria and required documentation) can be found in [student grant](/registration/student-grant) page. 
+IPAC'27 offers a limited number of grants for students. Applications closed on December 2nd, 2026. Details about the grant can be found on the [student grant](/registration/student-grant) page. 
 :::
 
 :::collapsible{title="Can I get a refund if I cancel my registration?"}

@@ -6,11 +6,11 @@ export const homeContent = {
   // so visitors who closed the previous announcement see the new one.
   announcement: {
     show: true,
-    id: "2026-10-registration-open",
-    text: "Registration and abstract submission for IPAC'27 are now open!",
+    id: "2026-12-abstract-submission-closed",
+    text: "Abstract submission for IPAC'27 has closed. Late submissions will be considered case by case. Registration is open.",
     links: [
-      { text: "Register now", href: "https://indico.jacow.org/event/109/registrations/127/" },
-      { text: "Submit an abstract", href: "/authors/abstract-submission" }
+      { text: "Late submissions", href: "/authors/abstract-submission#late-submissions" },
+      { text: "Register now", href: "https://indico.jacow.org/event/109/registrations/127/" }
     ]
   },
 
@@ -235,6 +235,12 @@ export const homeContent = {
     title: "Latest Updates and Announcements",
     subtitle: "Stay informed about IPAC27 Announcements",
     articles: [
+      {
+        date: "Dec. 11, 2026",
+        title: "Abstract submission and student grant applications have closed",
+        excerpt: "Abstract submission and student grant applications for IPAC'27 closed on December 2, 2026. Late abstract submissions will be considered on a case-by-case basis; please email the Scientific Secretariat at scientific.secretariat@ipac27.org.",
+        link: "/authors/abstract-submission#late-submissions"
+      },
       {
         date: "Nov. 6, 2026",
         title: "Beware of phishing emails",

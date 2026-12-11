@@ -6,7 +6,7 @@ bannerBackground: "/images/banners/Registration/student_grant.jpg"
 
 
 :::warning
-Student grant application opens now, along with the abstract submission, and close at 5pm Eastern Time, December 2nd, 2026.  In order to be considered, your full application material must be received before the abstract submission deadline. 
+Student grant applications closed at 5pm Eastern Time, December 2nd, 2026. Thank you to all students who applied.
 :::
 
 IPAC'27 will provide a limited number of supports for graduate and undergraduate students to attend the conference.  The supported students shall agree to attend the entire conference, submit their paper to the conference proceedings, participate in the Student Poster Session, and support the conference sessions.
@@ -17,10 +17,7 @@ IPAC'27 will provide a limited number of supports for graduate and undergraduate
 
 - Grant applications must be submitted through the online application form in the Indico site.  Applicants must include the proof of student status and at least **two reference letters** signed by the applicant’s supervisor, laboratory mentor, head of institute, laboratory director, or university department chair at the institution where the applicant is working or studying.  The reference letters can be uploaded directly along with the application form, or sent separately by the referees to the conference email address (student@ipac27.org).  The reference letters must be signed and on official letterhead of the institution.
 
-- To complete the application, all reference or support letters **must be uploaded by the deadline (December 2nd, 2026)**. Late submission of these letters may render the application invalid.
-
-:::button{url="https://indico.jacow.org/event/109/registrations/133/" text="Apply for Student Grant"}
-:::
+- To complete the application, all reference or support letters **must be uploaded by the deadline (December 2nd, 2026)**.
 
 ## Support
 Please contact the [IPAC'27 Student Program Coordinator](/contact) if you have questions.
