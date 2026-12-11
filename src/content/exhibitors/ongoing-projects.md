@@ -46,7 +46,7 @@ The project information below represents a snapshot as of 2026.
 **Estimated Project Cost:** $2.8B USD
 
 **Status:**  
-- Approval: Not yet approved for construction  
+- Approval: Critical Decision(CD) 3B approved in March 2026  
 - Contracting / progress: < 30% contracted
 
 **Timeline:**  
@@ -63,7 +63,7 @@ The project information below represents a snapshot as of 2026.
 * HVAC systems
 
 **Contact person(s):**  
-- Jim Yeck, BNL — jyeck@bnl.gov  
+- Allen Weeks, BNL — aweeks@bnl.gov  
 - Sergei Nagaitsev, BNL — snagaitsev@bnl.gov
 
 :::
