@@ -660,6 +660,17 @@ export const exhibitors: Exhibitor[] = [
     booth: "C7",
     featured: true
   },
+   {  
+    id: "gold-047",
+    name: "RFHIC Corporation",
+    logo: "/images/logos/exhibitors/gold/RFHIC.png",
+    website: "https://www.rfhic.com",
+    description: "",
+    category: "Industry Partner",
+    tier: "gold",
+    booth: "C26",
+    featured: true
+  },
 
   // Sponsorship without Booth: sponsors who don't exhibit. Put the sponsored
   // item in `description` and leave out `booth`. Template:
