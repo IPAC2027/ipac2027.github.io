@@ -682,6 +682,17 @@ export const exhibitors: Exhibitor[] = [
     booth: "C99",
     featured: true
   },
+    {  
+    id: "gold-049",
+    name: "Jiangsu ANDESUN Accelerator Co., Ltd",
+    logo: "/images/logos/exhibitors/gold/andesun.png",
+    website: "https://www.andesun.com/?_l=en",
+    description: "",
+    category: "Industry Partner",
+    tier: "gold",
+    booth: "C65",
+    featured: true
+  },
 
   // Sponsorship without Booth: sponsors who don't exhibit. Put the sponsored
   // item in `description` and leave out `booth`. Template:
